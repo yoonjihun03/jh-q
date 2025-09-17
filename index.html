@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>윤지훈 파악하기</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f9f9f9, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin: 50px auto;
+      padding: 30px;
+      max-width: 600px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1e3a8a;
+      font-size: 28px;
+    }
+    h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #111827;
+    }
+    button {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #3b82f6;
+      color: white;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .result {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .restart {
+      background: #f87171;
+    }
+    .restart:hover {
+      background: #ef4444;
+    }
+    .wrong-list {
+      text-align: left;
+      margin: 20px auto;
+      max-width: 500px;
+      font-size: 18px;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>윤지훈 파악하기</h1>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "더 좋아하는 것은?", options: ["오빠", "자기"], answer: "자기"},
+      {q: "더 좋아하는 것은?", options: ["집데이트", "외출"], answer: "집데이트"},
+      {q: "더 좋아하는 것은?", options: ["밥집에서 술먹기", "술집에서 술먹기"], answer: "밥집에서 술먹기"},
+      {q: "더 좋아하는 것은?", options: ["긴머리", "단발"], answer: "긴머리"},
+      {q: "더 좋아하는 것은?", options: ["청순", "섹시"], answer: "청순"},
+      {q: "더 좋아하는 것은?", options: ["문자", "전화"], answer: "전화"},
+      {q: "더 좋아하는 것은?", options: ["번화가 데이트", "공원데이트"], answer: "공원데이트"},
+      {q: "더 좋아하는 것은?", options: ["배달", "해먹기"], answer: "배달"},
+      {q: "더 좋아하는 것은?", options: ["묶은머리", "푼 머리"], answer: "푼 머리"},
+      {q: "더 좋아하는 것은?", options: ["내가 좋아하는 사람", "나를 좋아하는 사람"], answer: "내가 좋아하는 사람"}
+    ];
+
+    let current = 0;
+    let score = 0;
+    let wrongAnswers = [];
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        questionEl.textContent = q.q;
+        optionsEl.innerHTML = "";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(opt, q.answer, q.q);
+          optionsEl.appendChild(btn);
+        });
+      } else {
+        showResult();
+      }
+    }
+
+    function checkAnswer(choice, answer, questionText) {
+      if (choice === answer) {
+        score += 10;
+      } else {
+        wrongAnswers.push({question: questionText, yourAnswer: choice, correctAnswer: answer});
+      }
+      current++;
+      showQuestion();
+    }
+
+    function showResult() {
+      questionEl.textContent = "결과";
+      optionsEl.innerHTML = "";
+      let message = "";
+      if (score >= 80) message = "날 너무 사랑하는 사람 💖";
+      else if (score >= 60) message = "사랑하네 😊";
+      else if (score >= 40) message = "좀 더 사랑해줘 😢";
+      else message = "관심이 없네 🙄";
+
+      let wrongHtml = "";
+      if (wrongAnswers.length > 0) {
+        wrongHtml = "<div class='wrong-list'><strong>틀린 문제:</strong><br>";
+        wrongAnswers.forEach(item => {
+          wrongHtml += `Q: ${item.question}<br>선택: ${item.yourAnswer} → 정답: ${item.correctAnswer}<br><br>`;
+        });
+        wrongHtml += "</div>";
+      }
+
+      resultEl.innerHTML = `<div class="result">점수: ${score}점<br>${message}</div>${wrongHtml}
+                            <button class="restart" onclick="restart()">다시하기</button>`;
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      wrongAnswers = [];
+      resultEl.innerHTML = "";
+      showQuestion();
+    }
+
+    // 시작
+    showQuestion();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>윤지훈 파악하기</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f9f9f9, #dbeafe);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin: 50px auto;
+      padding: 30px;
+      max-width: 600px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1e3a8a;
+      font-size: 28px;
+    }
+    h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #111827;
+    }
+    button {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #3b82f6;
+      color: white;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .result {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .restart {
+      background: #f87171;
+    }
+    .restart:hover {
+      background: #ef4444;
+    }
+    .wrong-list {
+      text-align: left;
+      margin: 20px auto;
+      max-width: 500px;
+      font-size: 18px;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>윤지훈 파악하기</h1>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "더 좋아하는 것은?", options: ["오빠", "자기"], answer: "자기"},
+      {q: "더 좋아하는 것은?", options: ["집데이트", "외출"], answer: "집데이트"},
+      {q: "더 좋아하는 것은?", options: ["밥집에서 술먹기", "술집에서 술먹기"], answer: "밥집에서 술먹기"},
+      {q: "더 좋아하는 것은?", options: ["긴머리", "단발"], answer: "긴머리"},
+      {q: "더 좋아하는 것은?", options: ["청순", "섹시"], answer: "청순"},
+      {q: "더 좋아하는 것은?", options: ["문자", "전화"], answer: "전화"},
+      {q: "더 좋아하는 것은?", options: ["번화가 데이트", "공원데이트"], answer: "공원데이트"},
+      {q: "더 좋아하는 것은?", options: ["배달", "해먹기"], answer: "배달"},
+      {q: "더 좋아하는 것은?", options: ["묶은머리", "푼 머리"], answer: "푼 머리"},
+      {q: "더 좋아하는 것은?", options: ["내가 좋아하는 사람", "나를 좋아하는 사람"], answer: "내가 좋아하는 사람"}
+    ];
+
+    let current = 0;
+    let score = 0;
+    let wrongAnswers = [];
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        questionEl.textContent = q.q;
+        optionsEl.innerHTML = "";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(opt, q.answer, q.q);
+          optionsEl.appendChild(btn);
+        });
+      } else {
+        showResult();
+      }
+    }
+
+    function checkAnswer(choice, answer, questionText) {
+      if (choice === answer) {
+        score += 10;
+      } else {
+        wrongAnswers.push({question: questionText, yourAnswer: choice, correctAnswer: answer});
+      }
+      current++;
+      showQuestion();
+    }
+
+    function showResult() {
+      questionEl.textContent = "결과";
+      optionsEl.innerHTML = "";
+      let message = "";
+      if (score >= 80) message = "날 너무 사랑하는 사람 💖";
+      else if (score >= 60) message = "사랑하네 😊";
+      else if (score >= 40) message = "좀 더 사랑해줘 😢";
+      else message = "관심이 없네 🙄";
+
+      let wrongHtml = "";
+      if (wrongAnswers.length > 0) {
+        wrongHtml = "<div class='wrong-list'><strong>틀린 문제:</strong><br>";
+        wrongAnswers.forEach(item => {
+          wrongHtml += `Q: ${item.question}<br>선택: ${item.yourAnswer} → 정답: ${item.correctAnswer}<br><br>`;
+        });
+        wrongHtml += "</div>";
+      }
+
+      resultEl.innerHTML = `<div class="result">점수: ${score}점<br>${message}</div>${wrongHtml}
+                            <button class="restart" onclick="restart()">다시하기</button>`;
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      wrongAnswers = [];
+      resultEl.innerHTML = "";
+      showQuestion();
+    }
+
+    // 시작
+    showQuestion();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
